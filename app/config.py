@@ -1,3 +1,4 @@
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
@@ -17,6 +18,11 @@ class Settings(BaseSettings):
     rius_capture_content: bool = False
     enable_nemo: bool = True
     model_config = SettingsConfigDict(env_file='.env', extra='ignore')
+
+    @field_validator('pinecone_cloud')
+    @classmethod
+    def normalize_pinecone_cloud(cls, value: str) -> str:
+        return value.strip().lower()
 
     
 settings=Settings()
